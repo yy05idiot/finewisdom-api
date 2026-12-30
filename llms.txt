@@ -1,166 +1,56 @@
-# Finewisdom API
+# Finewisdom API Hub
 
-> 统一 REST GET 接口平台：社媒（抖音/小红书/微博/B站/知乎/快手/视频号/公众号/TikTok+TikTok Shop/IG/YouTube/Twitter）+ 电商（淘宝/京东/1688），共 105 个接口。
+> Finewisdom 数据接口平台：一个 Token 调用 22 个平台的 204 个社媒与电商数据接口，按次计费 ¥0.1–0.3，成功才扣费，注册赠 20 次。支持 REST 与渐进式 MCP。
 
-## 调用协议
+## 核心入口
 
-- 端点: `GET https://finewisdom.top/api?token=YOUR_TOKEN&method=<api_name>&<params>`
-- 响应: `{"status":"success","message":"API调用成功","data":{...}}`
-- 计费: 成功才扣费；限流 5 req/min/IP；注册送 20 次
-- 控制台(接口目录+示例+注册): https://finewisdom.top
+- [官网首页](https://finewisdom.top/): 产品概览、平台表与快速启动提示词
+- [控制台 / 注册](https://finewisdom.top/console/): 注册领 20 次免费额度、Token 管理、在线调试、充值
+- [全部 204 个接口文档](https://finewisdom.top/api-docs/): 每个接口独立页面（参数、单价、代码示例、FAQ）
+- [定价与成本试算](https://finewisdom.top/pricing/): 常见场景调用量与费用对照表
+- [实时可用率监控](https://finewisdom.top/status/): 每日巡检的各平台健康状态
+- [免费链接解析小工具](https://finewisdom.top/tools/): 免登录解析抖音/小红书/淘宝/京东/B站链接 ID
+- [免费浏览器采集插件](https://finewisdom.top/plugins/): 6 款 Chrome/Edge 插件，本地导出 CSV
+- [MCP 接入](https://finewisdom.top/mcp): Streamable-HTTP 端点；默认 3 工具渐进发现（search_apis/get_api_schema/call_api，仅 ~3KB 上下文），也支持 `/mcp/<platform>` 按平台挂载与 `/mcp/all` 全量模式；Header `X-FW-Token` 鉴权
+- [GitHub 仓库](https://github.com/yy05idiot/finewisdom-api): 接口目录、MCP 配置与 Agent Skill
 
-## 接口清单
+## 机器可读与 Agent 文档
 
-### 抖音
+- [catalog.json](https://finewisdom.top/catalog.json): 免鉴权全量能力目录（22 平台 204 接口）
+- [openapi.json](https://finewisdom.top/openapi.json): OpenAPI 3.1 规范
+- [llms-full.txt](https://finewisdom.top/llms-full.txt): 204 个接口完整参数与调用示例
+- [agents.md](https://finewisdom.top/agents.md): 给 AI Agent 的完整使用与边界指南
+- [English llms.txt](https://finewisdom.top/en/llms.txt): English documentation index
+- [MCP Server Card](https://finewisdom.top/.well-known/mcp/server-card.json): 机器自动发现卡片
 
-- `douyin_author_info`: 获取抖音作者详细信息
-- `douyin_author_search`: 获取抖音作者的作品（视频）列表，支持游标翻页
-- `douyin_keyword_search`: 按关键词搜索抖音内容（综合搜索，返回视频列表）
-- `douyin_product_comments`: 获取抖音商品评论列表
-- `douyin_product_detail`: 获取抖音商品详情（v1）
-- `douyin_product_detail_v2`: 抖音商品详情 v2（native 通道，直连抖音网页端）
-- `douyin_product_detail_v3`: 抖音商品详情 v3（字段已归一化）
-- `douyin_product_detail_v4`: 获取抖音商品详情（原生结构 + SKU 级价格库存合并返回；顶层 sku_prices 列表含价格/规格/库存/规格图）
-- `douyin_product_keyword_search`: 按关键词搜索抖音商城商品
-- `douyin_shop_search`: 搜索抖音店铺商品
-- `douyin_video_comments`: 获取抖音视频的评论列表
-- `douyin_video_detail`: 获取抖音视频详细信息
-- `douyin_video_like_count`: 获取抖音视频点赞数，只返回 aweme_id + like_count 两个字段（单指标轻量接口）
-- `douyin_video_play_count`: 获取抖音视频播放量，只返回 aweme_id + play_count 两个字段（单指标轻量接口）
+## 覆盖的 22 个平台
 
-### B站
+- [抖音数据接口](https://finewisdom.top/console/pages/douyin.html): 36 个接口 — 视频详情、评论、搜索、商品 SKU、店铺与作者数据（MCP: `https://finewisdom.top/mcp/douyin`）
+- [小红书数据接口](https://finewisdom.top/console/pages/xhs.html): 15 个接口 — 笔记搜索、详情、阅读量、一/二级评论与博主笔记（MCP: `https://finewisdom.top/mcp/xhs`）
+- [小红书蒲公英数据接口](https://finewisdom.top/console/pages/pgy.html): 13 个接口 — 蒲公英达人库、粉丝画像、涨粉趋势、投放报价与内容广场（MCP: `https://finewisdom.top/mcp/pgy`）
+- [微博数据接口](https://finewisdom.top/console/pages/weibo.html): 7 个接口 — 帖子详情、评论/回复、关键词搜索、热搜榜与用户动态（MCP: `https://finewisdom.top/mcp/weibo`）
+- [B站数据接口](https://finewisdom.top/console/pages/bilibili.html): 7 个接口 — 视频详情、评论/回复、综合搜索、热搜与 UP 主投稿（MCP: `https://finewisdom.top/mcp/bilibili`）
+- [知乎数据接口](https://finewisdom.top/console/pages/zhihu.html): 7 个接口 — 回答详情、评论/子评论、搜索、热榜与用户回答（MCP: `https://finewisdom.top/mcp/zhihu`）
+- [快手数据接口](https://finewisdom.top/console/pages/kuaishou.html): 7 个接口 — 短视频详情、评论/回复、搜索、热榜与作者作品（MCP: `https://finewisdom.top/mcp/kuaishou`）
+- [微信视频号数据接口](https://finewisdom.top/console/pages/shipinhao.html): 7 个接口 — 作品详情、评论/回复、搜一搜视频、账号资料与号内搜（MCP: `https://finewisdom.top/mcp/shipinhao`）
+- [微信公众号数据接口](https://finewisdom.top/console/pages/wechat_mp.html): 5 个接口 — 文章详情、阅读量/在看/点赞、评论、历史发文与账号资料（MCP: `https://finewisdom.top/mcp/wechat_mp`）
+- [今日头条数据接口](https://finewisdom.top/console/pages/toutiao.html): 7 个接口 — 头条热榜、文章/视频详情、评论回复与作者主页（MCP: `https://finewisdom.top/mcp/toutiao`）
+- [红果短剧数据接口](https://finewisdom.top/console/pages/hongguo.html): 4 个接口 — 短剧榜单、热剧搜索、搜索联想与剧集详情（MCP: `https://finewisdom.top/mcp/hongguo`）
+- [豆瓣数据接口](https://finewisdom.top/console/pages/douban.html): 4 个接口 — 书影音搜索、长评、短评与豆瓣小组讨论（MCP: `https://finewisdom.top/mcp/douban`）
+- [网易云音乐数据接口](https://finewisdom.top/console/pages/netease.html): 3 个接口 — 音乐榜单、歌单详情与歌曲热门评论（MCP: `https://finewisdom.top/mcp/netease`）
+- [TikTok数据接口](https://finewisdom.top/console/pages/tiktok.html): 13 个接口 — 视频/评论/达人搜索 + TikTok Shop 热卖榜、商品详情与评价（MCP: `https://finewisdom.top/mcp/tiktok`）
+- [Instagram数据接口](https://finewisdom.top/console/pages/instagram.html): 7 个接口 — 帖子详情、评论/子评论、综合搜索、短码转换与达人主页（MCP: `https://finewisdom.top/mcp/instagram`）
+- [YouTube数据接口](https://finewisdom.top/console/pages/youtube.html): 6 个接口 — 视频详情、评论翻页、关键词搜索与频道视频列表（MCP: `https://finewisdom.top/mcp/youtube`）
+- [Twitter/X数据接口](https://finewisdom.top/console/pages/twitter.html): 6 个接口 — 推文详情、评论、关键词搜索、趋势话题与用户推文（MCP: `https://finewisdom.top/mcp/twitter`）
+- [LinkedIn数据接口](https://finewisdom.top/console/pages/linkedin.html): 12 个接口 — 公司主页、职位详情、员工与粉丝、动态帖子与个人资料（MCP: `https://finewisdom.top/mcp/linkedin`）
+- [Facebook数据接口](https://finewisdom.top/console/pages/facebook.html): 9 个接口 — 主页资料、帖子详情、评论、搜索与相册/视频（MCP: `https://finewisdom.top/mcp/facebook`）
+- [淘宝数据接口](https://finewisdom.top/console/pages/taobao.html): 9 个接口 — 商品详情、券前/SKU 详情、商品评论与店铺商品搜索（MCP: `https://finewisdom.top/mcp/taobao`）
+- [京东数据接口](https://finewisdom.top/console/pages/jd.html): 15 个接口 — 商品详情、多版本商品评论、关键词搜索与店铺商品（MCP: `https://finewisdom.top/mcp/jd`）
+- [1688数据接口](https://finewisdom.top/console/pages/1688.html): 5 个接口 — 商品详情与阶梯价、商家背调、评论、搜索与以图搜货（MCP: `https://finewisdom.top/mcp/1688`）
 
-- `bili_hot_search`: 获取B站热搜词
-- `bili_keyword_search`: B站综合搜索
-- `bili_post_comments`: 获取B站视频评论
-- `bili_post_detail`: 获取B站视频详情
-- `bili_sub_comments`: 获取B站评论的回复
-- `bili_user_info`: 获取B站UP主信息
-- `bili_user_posts`: 获取B站UP主投稿列表
+## 场景方案与技术笔记
 
-### Instagram
+- [场景方案索引](https://finewisdom.top/use-case/): 竞品评论分析、小红书监测、品牌舆情日报、TikTok 选品、达人背调、电商评论挖掘
+- [技术笔记](%s/blog/): 翻页深度天花板与增量落库、单端点统一信封架构
 
-- `ig_keyword_search`: Instagram综合搜索（用户/话题/地点）
-- `ig_post_comments`: 获取Instagram帖子评论（按帖子短码调用）
-- `ig_post_detail`: 按shortcode获取Instagram帖子详情
-- `ig_shortcode_to_media_id`: 帖子shortcode转media_id（评论接口前置）
-- `ig_sub_comments`: 获取Instagram评论的子评论
-- `ig_user_info`: 获取Instagram用户信息
-- `ig_user_posts`: 获取Instagram用户帖子列表
-
-### 微博
-
-- `weibo_hot_search`: 获取微博热搜榜
-- `weibo_keyword_search`: 按关键词搜索微博
-- `weibo_post_comments`: 获取微博帖子评论列表
-- `weibo_post_detail`: 获取微博帖子详情（含互动量）
-- `weibo_sub_comments`: 获取微博评论的回复列表
-- `weibo_user_info`: 获取微博用户信息
-- `weibo_user_posts`: 获取微博用户帖子列表
-
-### 快手
-
-- `ks_hot_list`: 获取快手热榜
-- `ks_keyword_search`: 按关键词搜索快手内容
-- `ks_post_comments`: 获取快手视频评论列表
-- `ks_post_detail`: 获取快手视频详情
-- `ks_sub_comments`: 获取快手评论的回复
-- `ks_user_info`: 获取快手用户信息
-- `ks_user_posts`: 获取快手用户视频列表
-
-### 知乎
-
-- `zhihu_hot_list`: 获取知乎热榜
-- `zhihu_keyword_search`: 按关键词搜索知乎文章
-- `zhihu_post_comments`: 获取知乎回答评论列表
-- `zhihu_post_detail`: 获取知乎回答详情
-- `zhihu_sub_comments`: 获取知乎评论的子评论
-- `zhihu_user_info`: 获取知乎用户信息
-- `zhihu_user_posts`: 获取知乎用户的回答列表
-
-### TikTok
-
-- `tiktok_keyword_search`: TikTok综合搜索
-- `tiktok_post_comments`: 获取TikTok视频评论
-- `tiktok_post_detail`: 获取TikTok视频详情
-- `tiktok_shop_hot_products`: 获取TikTok商城热卖榜
-- `tiktok_shop_categories`: 获取TikTok商城类目
-- `tiktok_shop_category_products`: 获取TikTok类目商品
-- `tiktok_shop_product_search`: 搜索TikTok商城商品
-- `tiktok_shop_seller_products`: 获取TikTok店铺商品
-- `tiktok_shop_product_detail`: 获取TikTok商品详情
-- `tiktok_shop_product_reviews`: 获取TikTok商品评论
-- `tiktok_sub_comments`: 获取TikTok评论回复
-- `tiktok_user_info`: 获取TikTok用户信息
-- `tiktok_user_posts`: 获取TikTok用户视频列表
-
-### Twitter/X
-
-- `tw_keyword_search`: 搜索推文
-- `tw_post_comments`: 获取推文评论（回复）
-- `tw_post_detail`: 获取推文详情
-- `tw_trending`: 获取推特趋势话题
-- `tw_user_info`: 获取推特用户信息
-- `tw_user_posts`: 获取用户推文列表（screen_name 与 rest_id 二选一）
-
-### YouTube
-
-- `yt_keyword_search`: 搜索YouTube视频
-- `yt_post_comments`: 获取YouTube视频评论（返回continuation_token翻页）
-- `yt_post_detail`: 获取YouTube视频详情
-- `yt_sub_comments`: YouTube评论翻页与回复
-- `yt_user_info`: 获取YouTube频道信息
-- `yt_user_posts`: 获取YouTube频道视频列表
-
-### 小红书
-
-- `xhs_note_comments`: 获取小红书笔记的一级评论列表
-- `xhs_note_detail`: 获取小红书笔记详细信息，包括标题、内容、图片、视频等
-- `xhs_note_search`: 通过关键词搜索小红书笔记，支持排序和筛选
-- `xhs_sub_comments`: 获取某条评论下的二级评论列表
-- `xhs_user_info`: 获取小红书用户信息，包括粉丝数、笔记数、获赞数等
-- `xhs_user_notes`: 获取用户发布的笔记列表，支持翻页
-
-### 视频号
-
-- `channels_post_comments`: 获取视频号作品评论
-- `channels_post_detail`: 获取微信视频号作品详情
-- `channels_search_in_channel`: 在视频号账号内搜索作品
-- `channels_sub_comments`: 获取视频号评论的回复
-- `channels_user_info`: 获取视频号账号资料
-- `channels_user_posts`: 获取视频号账号作品列表
-- `channels_search_videos`: 搜索视频号视频（微信搜一搜 video 垂类，不是号内搜索）
-
-### 微信公众号
-
-- `wechat_mp_article_detail`: 获取微信公众号文章详情（H5 版，推荐）
-- `wechat_mp_article_stats`: 获取微信公众号文章阅读量/点赞/在看/分享/收藏/评论数（h5=true 只返回评论数）
-- `wechat_mp_article_comments`: 获取微信公众号文章的一级评论（单页，buffer 游标翻页）
-- `wechat_mp_account_articles`: 获取微信公众号历史发文列表（文章 tab，单页）
-- `wechat_mp_account_profile`: 获取微信公众号资料页
-
-### 1688
-
-- `item_get_1688`: 获取1688商品详情
-- `item_get_company_1688`: 获取1688商家信息
-- `item_review_1688`: 获取1688商品评论
-- `item_search_1688`: 按关键词搜索1688商品
-- `item_search_img_1688`: 通过图片搜索1688商品
-
-### 淘宝
-
-- `taobao_comments`: 获取淘宝商品评论列表
-- `taobao_item_get`: 获取淘宝商品详情信息，含价格与优惠口径
-- `taobao_original_detail`: 获取淘宝券前详情（不含券后价、券面额、佣金）
-- `taobao_shop_search`: 搜索淘宝店铺商品列表
-
-### 京东
-
-- `jd_comments`: 获取京东商品评论列表
-- `jd_comments_v2`: 获取京东商品评论列表（按时间倒序，每页固定 10 条
-- `jd_item_get`: 获取京东商品详情信息（不含券后价、券面额、佣金等，建议只用来获取标题图片等信息）
-- `jd_shop_search`: 搜索京东店铺商品列表
-
-## 安全提示
-
-- 文档中一律使用占位 Token `fw_your_token`，请勿在公开场合泄露真实 Token
+更新日期：2026-12-31

@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.yy05idiot/finewisdom",
-  "title": "Finewisdom 社媒与电商数据接口",
-  "description": "统一 Token 调用 103 个社媒与电商数据接口，覆盖抖音、小红书、TikTok、Instagram、YouTube、X、淘宝、京东等 15 个平台。按次 ¥0.1–0.3，成功才计费。",
-  "version": "1.0.2",
+  "title": "Finewisdom Social & E-Commerce Data API Hub (22 Platforms, 204 Endpoints)",
+  "description": "Unified remote MCP & REST API for 204 social media & e-commerce endpoints across 22 platforms (Douyin, Xiaohongshu/RedNote, PGY KOL, WeChat, Weibo, Bilibili, Zhihu, Hongguo Short Drama, TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Taobao, JD.com, 1688). 3-tool progressive discovery (<3.5 KB context), pay-per-success only (¥0.1-0.3 CNY), 20 free calls.",
+  "version": "3.0.0",
   "websiteUrl": "https://finewisdom.top",
   "repository": {
     "url": "https://github.com/yy05idiot/finewisdom-api",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "X-FW-Token",
-          "description": "Finewisdom API Token（fw_ 开头，finewisdom.top 注册获取，赠 20 次）",
+          "description": "Finewisdom API Token (fw_xxx from https://finewisdom.top/console/, 20 free calls on signup)",
           "isRequired": true,
           "isSecret": true
         }
